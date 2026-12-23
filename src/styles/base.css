@@ -12,8 +12,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: #fff; color: var(--ink); font: 400 18px/1.75 var(--text); }
+html { scroll-behavior: smooth; scroll-padding-top: 71px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; background: #fff; color: var(--ink); font: 400 18px/1.75 var(--text); }
 h1, h2, h3, p, ul, ol, fieldset, figure, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 fieldset { border: 0; min-width: 0; }
@@ -27,7 +27,7 @@ h3 { font-size: 24px; line-height: 1.45; }
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
 
 .wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
-.lead { font-size: 20px; max-width: 32em; text-wrap: pretty; }
+.lead { font-size: 20px; max-width: 32em; text-wrap: balance; }
 
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 10px 28px; border: 2px solid var(--ink); border-radius: 4px; font: 600 18px/1.4 var(--text); text-decoration: none; }
 .button-ink { background-color: var(--ink); color: #fff; }

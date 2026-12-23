@@ -1,5 +1,6 @@
 // The Solinex logo as a real icosahedron: 20 triangles in the logo's own colours.
-// `assembled` goes from 0 (loose pieces) to 1 (whole shape).
+// `assembled` goes from 0 (loose pieces) to 1 (whole shape). `spread` is how far loose pieces drift.
+// `box` places the shape inside a larger canvas; without it the shape fills the canvas. Pieces never cross box.minX or box.minY.
 
 const PHI = (1 + Math.sqrt(5)) / 2
 const VERTICES = [
@@ -100,7 +101,7 @@ function rotate([x, y, z], [ax, ay, az]) {
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
-export function drawGem(canvas, { assembled = 1, angle = [0.35, 0.5, 0], scale = 0.36, time = 0 }) {
+export function drawGem(canvas, { assembled = 1, angle = [0.35, 0.5, 0], scale = 0.36, spread = 1, time = 0, box = null }) {
   const ratio = Math.min(window.devicePixelRatio || 1, 2)
   const w = canvas.clientWidth
   const h = canvas.clientHeight
@@ -112,9 +113,10 @@ export function drawGem(canvas, { assembled = 1, angle = [0.35, 0.5, 0], scale =
   const ctx = canvas.getContext('2d')
   ctx.setTransform(1, 0, 0, 1, 0, 0)
   ctx.clearRect(0, 0, canvas.width, canvas.height)
-  const radius = Math.min(w, h) * scale * ratio
-  const cx = canvas.width / 2
-  const cy = canvas.height / 2
+  const area = box || { x: w / 2, y: h / 2, size: Math.min(w, h) }
+  const radius = area.size * scale * ratio
+  const cx = area.x * ratio
+  const cy = area.y * ratio
   const texture = grains()
 
   const drawn = pieces.map((piece, i) => {
@@ -123,13 +125,18 @@ export function drawGem(canvas, { assembled = 1, angle = [0.35, 0.5, 0], scale =
     const float = loose * 0.05 * Math.sin(time * 0.8 + i)
     const points = piece.local.map((p) => {
       const turned = rotate(p, piece.spin.map((a) => a * loose))
-      return rotate(turned.map((n, k) => n + piece.centre[k] + piece.drift[k] * loose + (k === 1 ? float : 0)), angle)
+      return rotate(turned.map((n, k) => n + piece.centre[k] + piece.drift[k] * spread * loose + (k === 1 ? float : 0)), angle)
     })
     const depth = (points[0][2] + points[1][2] + points[2][2]) / 3
     const flat = points.map(([x, y, z]) => {
       const k = 4.2 / (4.2 - z)
       return [cx + x * radius * k, cy - y * radius * k]
     })
+    if (box) {
+      const dx = Math.max(0, box.minX * ratio - Math.min(...flat.map((p) => p[0])))
+      const dy = Math.max(0, box.minY * ratio - Math.min(...flat.map((p) => p[1])))
+      for (const p of flat) { p[0] += dx; p[1] += dy }
+    }
     return { piece, depth, flat }
   })
 

@@ -6,9 +6,25 @@ const stillMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').
 // Hero: the pieces come together once, then the shape turns slowly. Drag to turn it.
 export function LiveGem({ label }) {
   const ref = useRef(null)
+  const slot = useRef(null)
 
   useEffect(() => {
     const canvas = ref.current
+    // The canvas covers the whole hero so loose pieces are never cut off; the slot says where the shape sits.
+    const place = () => {
+      const a = canvas.getBoundingClientRect()
+      const b = slot.current.getBoundingClientRect()
+      const stacked = window.matchMedia('(max-width: 900px)').matches
+      return {
+        x: b.left - a.left + b.width / 2,
+        y: b.top - a.top + b.height / 2,
+        size: b.width,
+        // Loose pieces stay off the text: below it when stacked, to the right of it otherwise.
+        minX: stacked ? -Infinity : b.left - a.left,
+        minY: stacked ? b.top - a.top + 16 : -Infinity,
+      }
+    }
+    let box = place()
     const still = stillMotion()
     const angle = [0.35, 0.5, 0]
     let start = null
@@ -23,7 +39,7 @@ export function LiveGem({ label }) {
       const step = Math.min(0.05, seconds - last)
       last = seconds
       if (!still && !drag) angle[1] += step * 0.16
-      drawGem(canvas, { assembled: still ? 1 : Math.min(1, Math.max(0, (seconds - 0.5) / 2.4)), angle, time: seconds })
+      drawGem(canvas, { assembled: still ? 1 : Math.min(1, Math.max(0, (seconds - 0.5) / 2.4)), angle, time: seconds, box })
       if (visible && (!still || drag)) frame = requestAnimationFrame(paint)
     }
     const restart = () => {
@@ -37,7 +53,7 @@ export function LiveGem({ label }) {
       if (visible) restart()
     })
     seen.observe(canvas)
-    const sized = new ResizeObserver(restart)
+    const sized = new ResizeObserver(() => { box = place(); restart() })
     sized.observe(canvas)
 
     const down = (e) => {
@@ -67,7 +83,12 @@ export function LiveGem({ label }) {
     }
   }, [])
 
-  return <canvas ref={ref} className="gem gem-live" role="img" aria-label={label} />
+  return (
+    <>
+      <div ref={slot} className="gem-slot" />
+      <canvas ref={ref} className="gem-live" role="img" aria-label={label} />
+    </>
+  )
 }
 
 // Process: the same shape at one stage. It moves from loose pieces to its stage when it comes into view.
@@ -77,7 +98,7 @@ export function StageGem({ assembled }) {
     const canvas = ref.current
     let shown = stillMotion() ? assembled : 0
     let frame = 0
-    const paint = () => drawGem(canvas, { assembled: shown, scale: 0.33 })
+    const paint = () => drawGem(canvas, { assembled: shown, scale: 0.27, spread: 0.38 })
     const sized = new ResizeObserver(paint)
     sized.observe(canvas)
     const seen = new IntersectionObserver(([entry]) => {
