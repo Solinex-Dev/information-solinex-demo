@@ -124,9 +124,9 @@ const hardness = (dir, hard) => {
 
 // The liquid surface: a ball that wobbles slowly.
 const ripple = ([x, y, z], time) => 1
-  + 0.05 * Math.sin(time * 3.4 + 0.6) * (1.5 * y * y - 0.5)
-  + 0.04 * Math.sin(time * 2.6 + 2) * (x * x - z * z)
-  + 0.08 * Math.sin(time * 4.1) * x * y
+  + 0.03 * Math.sin(time * 3.4 + 0.6) * (1.5 * y * y - 0.5)
+  + 0.024 * Math.sin(time * 2.6 + 2) * (x * x - z * z)
+  + 0.045 * Math.sin(time * 4.1) * x * y
 
 const RIM = 144
 const LIMB = Array.from({ length: 13 }, (_, i) => -0.36 + i * 0.08)
