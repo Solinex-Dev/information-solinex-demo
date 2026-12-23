@@ -6,8 +6,9 @@
   --aqua: #60c5bf;
   --mist: #e4f1ef;
   --line: #cfe3e0;
-  --display: 'Bai Jamjuree', 'IBM Plex Sans Thai Looped', sans-serif;
-  --text: 'IBM Plex Sans Thai Looped', 'Noto Sans Thai Looped', 'Leelawadee UI', sans-serif;
+  --display: 'Noto Sans Thai', 'Leelawadee UI', Thonburi, sans-serif;
+  --text: 'Noto Sans Thai', 'Leelawadee UI', Thonburi, sans-serif;
+  --brand: 'Bai Jamjuree', 'Noto Sans Thai', sans-serif;
   --glide: cubic-bezier(.22, .8, .24, 1);
 }
 
