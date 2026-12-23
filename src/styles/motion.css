@@ -1,0 +1,46 @@
+/* Everything that answers the pointer or a tap. One easing, short durations. */
+.button { transition: background-size .45s var(--glide), color .25s, border-color .25s, opacity .25s; }
+.button-ink { background-image: linear-gradient(105deg, var(--teal) 50%, transparent 50.2%); background-size: 0 100%; background-repeat: no-repeat; }
+.button-line { background-image: linear-gradient(105deg, var(--ink) 50%, transparent 50.2%); background-size: 0 100%; background-repeat: no-repeat; }
+.nav a, .icon-button, .language button, .footer-row button { transition: background-size .35s var(--glide), background-color .25s, color .25s, text-decoration-color .25s; }
+.topic span, .field input, .field textarea { transition: background-color .25s, border-color .25s, color .25s; }
+.review { transition: opacity .45s var(--glide), transform .45s var(--glide), visibility 0s .45s; }
+.review.is-current { transition-delay: 0s; }
+
+.service-list a::before { content: ''; position: absolute; left: 0; top: 43px; width: 22px; height: 24px; background: var(--aqua); clip-path: polygon(0 0, 100% 50%, 0 100%); transform: translateX(-26px) rotate(-60deg); opacity: 0; transition: transform .45s var(--glide), opacity .25s; }
+.service-list h3 { transition: transform .45s var(--glide); }
+.service-pick, .work-link { text-decoration-color: rgba(48, 122, 118, .4); transition: text-decoration-color .25s; }
+.work-shot img { transition: transform .9s var(--glide); }
+.work-link svg { transition: transform .35s var(--glide); }
+
+@media (hover: hover) {
+  .button:not(:disabled):hover { background-size: 230% 100%; }
+  .button-line:hover { color: #fff; }
+  .round:hover { background-color: var(--ink); color: #fff; }
+  .service-list a:hover h3 { transform: translateX(38px); }
+  .service-list a:hover::before { transform: none; opacity: 1; }
+  .service-list a:hover .service-pick, .work-main:hover .work-link { text-decoration-color: currentColor; }
+  .work-main:hover .work-shot img { transform: scale(1.025); }
+  .work-main:hover .work-link svg { transform: translate(3px, -3px); }
+}
+
+.dialog { opacity: 0; transform: translateY(16px); transition: opacity .3s var(--glide), transform .3s var(--glide), overlay .3s allow-discrete, display .3s allow-discrete; }
+.dialog[open] { opacity: 1; transform: none; }
+.dialog::backdrop { opacity: 0; transition: opacity .3s, overlay .3s allow-discrete, display .3s allow-discrete; }
+.dialog[open]::backdrop { opacity: 1; }
+@starting-style {
+  .dialog[open] { opacity: 0; transform: translateY(16px); }
+  .dialog[open]::backdrop { opacity: 0; }
+}
+
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+
+@media (max-width: 900px) {
+  .nav { transition: opacity .3s var(--glide), transform .3s var(--glide), visibility 0s .3s; }
+  .nav.is-open { transition-delay: 0s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
