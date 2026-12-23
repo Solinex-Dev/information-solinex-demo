@@ -7,9 +7,9 @@
 .review { transition: opacity .45s var(--glide), transform .45s var(--glide), visibility 0s .45s; }
 .review.is-current { transition-delay: 0s; }
 
-.service-list a::before { content: ''; position: absolute; left: 0; top: 43px; width: 22px; height: 24px; background: var(--aqua); clip-path: polygon(0 0, 100% 50%, 0 100%); transform: translateX(-26px) rotate(-60deg); opacity: 0; transition: transform .45s var(--glide), opacity .25s; }
-.service-list h3 { transition: transform .45s var(--glide); }
-.service-pick, .work-link { text-decoration-color: rgba(48, 122, 118, .4); transition: text-decoration-color .25s; }
+.service-list a::after, .steps li::after { transition: transform .5s var(--glide); }
+.service-list h3 { transition: color .25s; }
+.service-pick { transition: opacity .25s, transform .45s var(--glide); }
 .work-shot img { transition: transform .9s var(--glide); }
 .work-link svg { transition: transform .35s var(--glide); }
 
@@ -17,9 +17,6 @@
   .button:not(:disabled):hover { background-size: 230% 100%; }
   .button-line:hover { color: #fff; }
   .round:hover { background-color: var(--ink); color: #fff; }
-  .service-list a:hover h3 { transform: translateX(38px); }
-  .service-list a:hover::before { transform: none; opacity: 1; }
-  .service-list a:hover .service-pick, .work-main:hover .work-link { text-decoration-color: currentColor; }
   .work-main:hover .work-shot img { transform: scale(1.025); }
   .work-main:hover .work-link svg { transform: translate(3px, -3px); }
 }
@@ -38,10 +35,14 @@
 @media (max-width: 900px) {
   .nav { transition: opacity .3s var(--glide), transform .3s var(--glide), visibility 0s .3s; }
   .nav.is-open { transition-delay: 0s; }
-  .service-list a::before { top: 31px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+@media (hover: hover) and (min-width: 901px) {
+  .service-list li:not(.is-active) h3 { color: #4a6b72; }
+  .service-list li:not(.is-active) .service-pick { opacity: 0; transform: translateX(-10px); }
 }

@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react'
 import { drawGem } from './gem'
-
-const stillMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+import { stillMotion } from './motion'
 
 // Hero: the pieces come together once, then the shape turns slowly. Drag to turn it.
 export function LiveGem({ label }) {
@@ -89,37 +88,4 @@ export function LiveGem({ label }) {
       <canvas ref={ref} className="gem-live" role="img" aria-label={label} />
     </>
   )
-}
-
-// Process: the same shape at one stage. It moves from loose pieces to its stage when it comes into view.
-export function StageGem({ assembled }) {
-  const ref = useRef(null)
-  useEffect(() => {
-    const canvas = ref.current
-    let shown = stillMotion() ? assembled : 0
-    let frame = 0
-    const paint = () => drawGem(canvas, { assembled: shown, scale: 0.27, spread: 0.38 })
-    const sized = new ResizeObserver(paint)
-    sized.observe(canvas)
-    const seen = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-      seen.disconnect()
-      if (shown === assembled) return
-      const start = performance.now()
-      const grow = (now) => {
-        const p = Math.min(1, (now - start) / 1600)
-        shown = assembled * (1 - Math.pow(1 - p, 3))
-        paint()
-        if (p < 1) frame = requestAnimationFrame(grow)
-      }
-      frame = requestAnimationFrame(grow)
-    }, { threshold: 0.5 })
-    seen.observe(canvas)
-    return () => {
-      cancelAnimationFrame(frame)
-      sized.disconnect()
-      seen.disconnect()
-    }
-  }, [assembled])
-  return <canvas ref={ref} className="gem" aria-hidden="true" />
 }
