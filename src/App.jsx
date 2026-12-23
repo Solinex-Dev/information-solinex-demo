@@ -4,6 +4,8 @@ import th from './content/th'
 import en from './content/en'
 import Header from './sections/Header'
 import Hero from './sections/Hero'
+import Services from './sections/Services'
+import Process from './sections/Process'
 import Footer from './sections/Footer'
 
 const LANGUAGES = { th, en }
@@ -41,6 +43,8 @@ export default function App() {
       <Header t={t} language={language} onLanguage={chooseLanguage} />
       <main id="top">
         <Hero t={t} />
+        <Services t={t} onPick={setService} />
+        <Process t={t} />
       </main>
       <Footer t={t} />
     </>
