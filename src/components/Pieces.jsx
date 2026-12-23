@@ -21,7 +21,8 @@ export default function Pieces({ show, className }) {
     let visible = false
 
     const step = (now) => {
-      const t = Math.min(1, (now - start) / LENGTH)
+      if (start === null) start = now
+      const t = Math.min(1, Math.max(0, (now - start) / LENGTH))
       current = t < 1 ? between(from, to, t) : to
       paint(canvas, current, now / 1000)
       frame = visible && (t < 1 || to.float) ? requestAnimationFrame(step) : 0
@@ -31,7 +32,7 @@ export default function Pieces({ show, className }) {
       name = next
       from = current
       to = arrange(next, ...size())
-      start = stillMotion() ? -LENGTH : performance.now()
+      start = null
       if (stillMotion()) { current = { ...to, float: 0 }; to = current; paint(canvas, current, 0) } else if (visible) wake()
     }
     stage.current = go

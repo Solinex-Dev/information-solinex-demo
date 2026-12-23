@@ -4,7 +4,7 @@
 .work-main { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; align-items: end; text-decoration: none; }
 .work-main .work-text { padding-bottom: 40px; }
 .work-shot { display: block; overflow: hidden; margin-right: calc((min(1200px, 100vw - 48px) - 100vw) / 2); background: #020617; clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 100%, 0 86%); }
-.work-shot img { width: 100%; height: 520px; object-fit: cover; object-position: left; }
+.work-shot img { width: 100%; height: auto; max-height: 540px; aspect-ratio: 1.83; object-fit: cover; object-position: left; }
 .work-text > * { display: block; }
 .work-text strong { font: 700 clamp(28px, 3vw, 42px)/1.4 var(--display); }
 .work-text > span { margin-top: 8px; font-size: 20px; }
@@ -25,7 +25,6 @@
   .work-main { grid-template-columns: 1fr; gap: 20px; margin-top: 20px; }
   .work-main .work-text { padding: 0; order: 2; }
   .work-shot { margin: 0 -20px; }
-  .work-shot img { height: 260px; }
   .work-second { grid-template-columns: 1fr; gap: 16px; margin-top: 56px; }
   .work-canvas { height: 220px; }
   .about { padding: 80px 0; }
