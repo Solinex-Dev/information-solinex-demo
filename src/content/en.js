@@ -6,7 +6,7 @@ export default {
     lead: 'Websites and software made to order. Small jobs welcome.',
     primary: 'Contact us',
     secondary: 'See the work',
-    gem: 'The twenty-sided shape from the Solinex logo, assembled from scattered pieces',
+    gem: 'The twenty-sided shape from the Solinex logo',
   },
   services: {
     heading: 'What we do',

@@ -17,7 +17,7 @@ npm run dev
 - `src/content/site.js`: email, phone and project links
 - `src/sections/`: one file per section, in page order in `src/App.jsx`
 - `src/styles/`: one file per section, plus `base.css` and `motion.css`
-- `src/components/gem.js`: draws the logo shape from 20 pieces
+- `src/components/gem.js`: draws the hero logo, a drop of water that hardens into the 20-sided shape. The timing is at the top of `Gem.jsx`
 - `src/components/pieces.js`: the pictures made from 20 pieces. Add a picture by listing 20 triangles on a 100 x 100 sheet
 - `src/components/facets.js`: the slow facet background and its colours
 - `src/sections/Contact.jsx`: the brief form
