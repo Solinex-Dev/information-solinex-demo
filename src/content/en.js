@@ -83,7 +83,7 @@ export default {
     privacy: [
       ['What is kept', 'When you send the form, this site keeps your name, company or shop, email, phone, the topic you picked and your details.'],
       ['What it’s for', 'It’s used to read your request and reply. It isn’t sold or used for advertising.'],
-      ['Where it’s kept', 'It’s stored with Netlify, the service this site runs on, and a notice goes to Solinex’s email. Your browser only remembers your language, and the fonts load from Google Fonts.'],
+      ['Where it’s kept', 'It’s stored with Netlify, the service this site runs on, and a notice may also go to Solinex’s email. Your browser only remembers your language, and the fonts load from Google Fonts.'],
       ['See it or delete it', 'Email admin@solinex.dev to see, correct or delete your information.'],
     ],
     terms: [
