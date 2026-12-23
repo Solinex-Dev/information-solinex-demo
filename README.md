@@ -1,80 +1,28 @@
-# Solinex Website
+# Solinex website
 
-A modern, responsive one-page company website built with React and TailwindCSS.
+One-page site for Solinex, in Thai and English. React 18 and Vite, plain CSS, no UI library.
 
-## Features
+Live demo: https://demo-info.solinex.dev (Netlify, deploys from `main`)
 
-- **Responsive Design**: Mobile-first approach with TailwindCSS
-- **Modern UI**: Clean, professional design with Solinex brand colors
-- **Bilingual Support**: Full English and Thai language support
-- **Interactive Components**: Smooth scrolling navigation and carousel showcase
-- **Contact Form**: EmailJS-powered contact form with validation
-- **Performance**: Optimized with Vite for fast loading
-- **Accessibility**: Semantic HTML and proper ARIA labels
-
-## Tech Stack
-
-- React 18 with functional components and hooks
-- TailwindCSS for styling
-- Vite for build tooling
-- EmailJS for contact form handling
-- Radix UI for accessible components
-- Lucide React for icons
-- Modern JavaScript (ES6+)
-
-## Getting Started
-
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-2. Start the development server:
-   ```bash
-   npm run dev
-   ```
-
-3. Open your browser and visit `http://localhost:5173`
-
-## Project Structure
-
-```
-src/
-├── features/
-│   ├── layout/         # Layout components
-│   │   ├── Navbar.jsx  # Navigation header
-│   │   └── Footer.jsx  # Footer
-│   ├── sections/       # Page sections
-│   │   ├── Hero.jsx    # Hero section
-│   │   ├── AboutUs.jsx # About section
-│   │   ├── Solutions.jsx # Services section
-│   │   ├── TechStack.jsx # Technology showcase
-│   │   └── ContactForm.jsx # Contact form
-│   └── data/           # Data files
-├── shared/             # Shared components
-│   ├── common/         # Common components
-│   └── ui/             # UI components
-├── contexts/           # React contexts
-├── hooks/              # Custom hooks
-├── translations/       # Language files
-├── assets/             # Images and icons
-├── App.jsx            # Main app component
-└── index.css          # Global styles
-```
-
-## Color Palette
-
-- **Solinex Blue**: #0ea5e9
-- **Solinex Teal**: #14b8a6  
-- **Solinex Green**: #10b981
-- **Gray Scale**: Various shades for text and backgrounds
-
-## Build for Production
+## Run it
 
 ```bash
-npm run build
+npm install
+npm run dev
 ```
 
-## License
+## Where things are
 
-© 2025 Solinex. All rights reserved.
+- `src/content/th.js`, `src/content/en.js`: every word on the page, including the privacy and terms dialogs
+- `src/content/site.js`: email, phone and project links
+- `src/components/gem.js`: draws the logo shape from 20 pieces
+- `src/components/Contact.jsx`: the brief form
+- `public/__forms.html`: registers the form with Netlify at deploy time. Its field names must match `Contact.jsx`
+
+## The form
+
+Messages are stored in Netlify Forms (form name `brief`) in the site owner's own Netlify account. No third-party mail service is involved.
+
+## Roll back
+
+In Netlify, open Deploys, pick an earlier deploy and choose **Publish deploy**. Or revert the merge commit on `main`.

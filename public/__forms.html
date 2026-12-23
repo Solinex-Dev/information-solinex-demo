@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Solinex forms</title>
+  </head>
+  <body>
+    <!-- Netlify reads this file at deploy time to register the form. Field names must match src/components/Contact.jsx. -->
+    <form name="brief" method="POST" data-netlify="true" netlify-honeypot="website" hidden>
+      <input type="hidden" name="form-name" value="brief" />
+      <input type="text" name="name" />
+      <input type="text" name="contact" />
+      <input type="text" name="topic" />
+      <textarea name="message"></textarea>
+      <input type="text" name="language" />
+      <input type="text" name="website" />
+    </form>
+  </body>
+</html>
