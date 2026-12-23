@@ -9,6 +9,7 @@ import Process from './sections/Process'
 import Work from './sections/Work'
 import Reviews from './sections/Reviews'
 import About from './sections/About'
+import Contact from './sections/Contact'
 import Footer from './sections/Footer'
 
 const LANGUAGES = { th, en }
@@ -51,6 +52,7 @@ export default function App() {
         <Work t={t} />
         <Reviews t={t} />
         <About t={t} />
+        <Contact t={t} language={language} service={service} onService={setService} />
       </main>
       <Footer t={t} />
     </>
