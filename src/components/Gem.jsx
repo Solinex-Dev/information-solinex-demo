@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react'
 import { drawGem } from './gem'
-
-const stillMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+import { stillMotion } from './motion'
 
 // Hero: the pieces come together once, then the shape turns slowly. Drag to turn it.
 export function LiveGem({ label }) {
