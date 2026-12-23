@@ -2,7 +2,7 @@ import React from 'react'
 import { StageGem } from '../components/Gem'
 
 // How complete the shape is at each step.
-const STAGES = [0, 0.42, 0.68, 1]
+const STAGES = [0, 0.52, 0.72, 1]
 
 export default function Process({ t }) {
   return (

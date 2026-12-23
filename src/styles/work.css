@@ -3,10 +3,10 @@
 .work-main { display: block; margin-top: 40px; text-decoration: none; }
 .work-shot { display: block; overflow: hidden; border-radius: 6px; background: #020617; }
 .work-shot img { width: 100%; }
-.work-text { display: grid; grid-template-columns: 4fr 6fr auto; gap: 8px 40px; align-items: baseline; margin-top: 28px; }
+.work-text { display: grid; grid-template-columns: 4fr 5fr 200px; gap: 8px 40px; align-items: baseline; margin-top: 28px; }
 .work-text strong { font: 700 clamp(26px, 2.8vw, 34px)/1.45 var(--display); }
 .work-text > span { color: var(--ink-soft); max-width: 34em; text-wrap: pretty; }
-.work-text .work-link { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--teal); text-decoration: underline; text-underline-offset: 6px; }
+.work-text .work-link { display: inline-flex; align-items: center; gap: 4px; justify-self: end; font-weight: 600; color: var(--teal); text-decoration: underline; text-underline-offset: 6px; }
 .work-second { margin-top: 44px; padding-top: 36px; border-top: 2px solid var(--line); }
 
 .about { background: var(--ink); color: #fff; padding: 120px 0; }
@@ -17,6 +17,7 @@
 @media (max-width: 900px) {
   .work { padding: 80px 0; }
   .work-text { grid-template-columns: 1fr; gap: 6px; }
+  .work-text .work-link { justify-self: start; }
   .work-shot img { aspect-ratio: 16 / 9; object-fit: cover; object-position: left; }
   .about { padding: 88px 0; }
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
