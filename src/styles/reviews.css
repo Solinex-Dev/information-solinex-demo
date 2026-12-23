@@ -1,0 +1,22 @@
+/* Reviews: one large speech bubble cut like the logo. Sample content until there are real quotes */
+.reviews { padding: 128px 0; }
+.reviews-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; align-items: center; }
+.reviews-head { display: grid; gap: 16px; justify-items: start; }
+.sample { border: 2px dashed var(--teal); border-radius: 4px; background: #fff; color: var(--teal); font-weight: 600; font-size: 16px; line-height: 1.5; padding: 4px 12px; }
+.bubble { position: relative; padding: 64px 72px 118px; }
+.bubble > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.review-stage { position: relative; display: grid; }
+.review { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateX(28px); }
+.review.is-current { visibility: visible; opacity: 1; transform: none; }
+.stars { display: flex; gap: 4px; }
+.review blockquote { margin-top: 18px; font: 600 clamp(26px, 3.2vw, 42px)/1.55 var(--display); }
+.review figcaption { margin-top: 18px; }
+.review figcaption strong { margin-right: 8px; }
+.review-nav { display: flex; gap: 12px; margin-top: 16px; }
+.round { width: 52px; height: 52px; border: 2px solid var(--ink); border-radius: 50%; }
+
+@media (max-width: 900px) {
+  .reviews { padding: 80px 0; }
+  .reviews-grid { grid-template-columns: 1fr; gap: 28px; }
+  .bubble { margin: 0 -8px; padding: 36px 28px 76px; }
+}
