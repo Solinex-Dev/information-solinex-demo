@@ -28,8 +28,8 @@
 @media (max-width: 900px) {
   .services { padding: 72px 0 40px; }
   .services-grid { grid-template-columns: 1fr; grid-template-areas: 'head' 'picture' 'list'; row-gap: 0; }
-  .services-picture { position: sticky; top: 64px; z-index: 2; min-height: 0; margin: 12px -20px 0; padding: 14px 0; background: #fff; }
-  .services-canvas { height: 230px; min-height: 0; }
+  .services-picture { position: sticky; top: 64px; z-index: 2; min-height: 0; margin: 12px -20px 0; padding: 10px 0; background: #fff; }
+  .services-canvas { height: 180px; min-height: 0; }
   .service-list a { padding: 24px 0 24px 26px; }
   .process { padding: 72px 0; }
   .process-canvas { height: 230px; margin: 12px 0 24px; }

@@ -30,11 +30,11 @@ export function drawFacets(canvas, tone, seconds) {
   const cols = Math.ceil(w / cell) + 2
   const rows = Math.ceil(h / cell) + 2
   const point = (i, j) => {
-    const sway = seconds * 0.16
+    const sway = seconds * 0.1
     return [
       (i - 1 + 0.15 + noise(i, j, 1) * 0.7 + 0.07 * Math.sin(sway + noise(i, j, 2) * 6.3)) * cell,
       (j - 1 + 0.15 + noise(i, j, 3) * 0.7 + 0.07 * Math.cos(sway + noise(i, j, 4) * 6.3)) * cell,
-      Math.sin(seconds * 0.22 + noise(i, j, 5) * 6.3) * cell * 0.3,
+      Math.sin(seconds * 0.14 + noise(i, j, 5) * 6.3) * cell * 0.3,
     ]
   }
   const grid = []

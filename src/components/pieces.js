@@ -103,9 +103,17 @@ const place = (piece, x, y, scale, angle = 0) => {
 const fit = (w, h, size) => ([x, y]) => [w / 2 + ((x - 50) * size) / 100, h / 2 + ((y - 50) * size) / 100]
 const settle = (list, w, h, size) => list.map((piece) => ({ ...piece, p: piece.p.map(fit(w, h, size)) }))
 
+// Nudges a piece back in when a corner would be cut off by the edge of the canvas.
+const inside = (piece, w, h, edge = 8) => {
+  const nudge = [w, h].map((limit, axis) => {
+    const at = piece.p.map((q) => q[axis])
+    return Math.max(0, edge - Math.min(...at)) - Math.max(0, Math.max(...at) - (limit - edge))
+  })
+  return { ...piece, p: piece.p.map((q) => q.map((v, axis) => v + nudge[axis])) }
+}
 const scatter = (list, w, h, size) => list.map((piece, i) => {
   const across = (((i * 7) % 20) + 0.5) / 20
-  return place(piece, w * (0.04 + across * 0.92), h * (0.16 + random(i) * 0.68), (size / 100) * (0.62 + random(i + 40) * 0.2), (random(i + 80) - 0.5) * 4)
+  return inside(place(piece, w * (0.04 + across * 0.92), h * (0.16 + random(i) * 0.68), (size / 100) * (0.62 + random(i + 40) * 0.2), (random(i + 80) - 0.5) * 4), w, h)
 })
 
 // Pieces sorted into tidy rows on both sides of the plan
