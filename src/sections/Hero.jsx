@@ -1,9 +1,11 @@
 import React from 'react'
 import { LiveGem } from '../components/Gem'
+import Facets from '../components/Facets'
 
 export default function Hero({ t }) {
   return (
     <section className="hero">
+      <Facets tone="sun" />
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <h1>{t.hero.heading.map((line) => <span key={line}>{line}</span>)}</h1>

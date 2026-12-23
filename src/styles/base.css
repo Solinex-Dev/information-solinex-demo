@@ -28,6 +28,11 @@ h3 { font-size: 24px; line-height: 1.45; }
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
 
 .wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+/* Facets paint a section's own background; everything else sits above them. */
+section, .footer { position: relative; }
+.facets { position: absolute; inset: 0; width: 100%; height: 100%; }
+section:not(.hero) > .wrap, .footer > .wrap { position: relative; }
+
 .lead { font-size: 20px; max-width: 32em; text-wrap: balance; }
 
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 10px 28px; border: 2px solid var(--ink); border-radius: 4px; font: 600 18px/1.4 var(--text); text-decoration: none; }

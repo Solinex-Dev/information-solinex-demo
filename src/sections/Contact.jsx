@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { Mail, Phone } from 'lucide-react'
 import { CONTACT, SERVICE_IDS } from '../content/site'
+import Facets from '../components/Facets'
 
 const EMPTY = { name: '', company: '', email: '', phone: '', message: '', website: '' }
 
@@ -71,6 +72,7 @@ export default function Contact({ t, language, service, onService }) {
 
   return (
     <section id="contact" className="contact">
+      <Facets tone="sun" />
       <div className="wrap contact-grid">
         <div className="contact-intro">
           <h2>{c.heading}</h2>
