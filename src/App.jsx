@@ -1,53 +1,60 @@
-import React, { Suspense, lazy } from 'react'
-import { LanguageProvider } from './contexts/LanguageContext'
-import { Navbar, Footer } from './features/layout'
-import { Hero } from './features/sections'
-import { ErrorBoundary } from './shared/common'
+import React, { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
+import th from './content/th'
+import en from './content/en'
+import Header from './sections/Header'
+import Hero from './sections/Hero'
+import Services from './sections/Services'
+import Process from './sections/Process'
+import Work from './sections/Work'
+import Reviews from './sections/Reviews'
+import About from './sections/About'
+import Contact from './sections/Contact'
+import Footer from './sections/Footer'
 
-// Lazy load heavy components
-const AboutUs = lazy(() => import('./features/sections/AboutUs'))
-const Projects = lazy(() => import('./features/sections/Projects'))
-const Solutions = lazy(() => import('./features/sections/Solutions'))
-const TechStack = lazy(() => import('./features/sections/TechStack'))
-const ContactForm = lazy(() => import('./features/sections/ContactForm'))
+const LANGUAGES = { th, en }
 
-// Loading Spinner Component
-const LoadingSpinner = () => (
-  <div className="h-96 flex items-center justify-center">
-    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-solinex-blue"></div>
-  </div>
-)
-
-function App() {
-
-  return (
-    <LanguageProvider>
-      <ErrorBoundary>
-        <div className="min-h-screen bg-white">
-          <Navbar />
-          <main>
-            <Hero />
-            <Suspense fallback={<LoadingSpinner />}>
-              <AboutUs />
-            </Suspense>
-            <Suspense fallback={<LoadingSpinner />}>
-              <Projects />
-            </Suspense>
-            <Suspense fallback={<LoadingSpinner />}>
-              <Solutions />
-            </Suspense>
-            <Suspense fallback={<LoadingSpinner />}>
-              <TechStack />
-            </Suspense>
-            <Suspense fallback={<LoadingSpinner />}>
-              <ContactForm />
-            </Suspense>
-          </main>
-          <Footer />
-        </div>
-      </ErrorBoundary>
-    </LanguageProvider>
-  )
+const savedLanguage = () => {
+  const asked = new URLSearchParams(window.location.search).get('lang')
+  if (asked in LANGUAGES) return asked
+  try {
+    const saved = localStorage.getItem('solinex-language')
+    return saved in LANGUAGES ? saved : 'th'
+  } catch {
+    return 'th'
+  }
 }
 
-export default App
+export default function App() {
+  const [language, setLanguage] = useState(savedLanguage)
+  const [service, setService] = useState('new')
+  const t = LANGUAGES[language]
+
+  useEffect(() => {
+    document.documentElement.lang = language
+    document.title = t.title
+  }, [language, t])
+
+  const chooseLanguage = (next) => {
+    try { localStorage.setItem('solinex-language', next) } catch { /* private mode */ }
+    // Cross-fade the page where the browser can; otherwise just switch.
+    if (document.startViewTransition) document.startViewTransition(() => flushSync(() => setLanguage(next)))
+    else setLanguage(next)
+  }
+
+  return (
+    <>
+      <Header t={t} language={language} onLanguage={chooseLanguage} />
+      <main id="top">
+        <Hero t={t} />
+        <Services t={t} onPick={setService} />
+        <Process t={t} />
+        <Work t={t} />
+        <Reviews t={t} />
+        <About t={t} />
+        <Contact t={t} language={language} service={service} onService={setService} />
+      </main>
+      <Footer t={t} />
+    </>
+  )
+}

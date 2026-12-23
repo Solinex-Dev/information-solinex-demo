@@ -1,0 +1,20 @@
+/* Services and process */
+.services { padding: 120px 0 104px; }
+.service-list { margin-top: 32px; }
+.service-list li { border-bottom: 2px solid var(--line); }
+.service-list a { position: relative; display: grid; grid-template-columns: 4fr 6fr auto; gap: 40px; align-items: baseline; padding: 30px 0; text-decoration: none; }
+.service-list h3 { font-size: clamp(26px, 2.8vw, 34px); }
+.service-list p { max-width: 34em; color: var(--ink-soft); text-wrap: pretty; }
+.service-pick { font-weight: 600; color: var(--teal); text-decoration: underline; text-underline-offset: 6px; }
+
+.process { background: var(--mist); padding: 112px 0; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 32px; }
+.steps p { color: var(--ink-soft); margin-top: 6px; text-wrap: pretty; }
+
+@media (max-width: 900px) {
+  .services { padding: 80px 0 72px; }
+  .service-list a { grid-template-columns: 1fr; gap: 6px; padding: 24px 0; }
+  .process { padding: 80px 0; }
+  .steps { grid-template-columns: 1fr; gap: 8px; }
+  .steps li { display: grid; grid-template-columns: 116px 1fr; gap: 18px; align-items: center; }
+}
