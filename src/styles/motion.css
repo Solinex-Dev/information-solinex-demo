@@ -38,6 +38,7 @@
 @media (max-width: 900px) {
   .nav { transition: opacity .3s var(--glide), transform .3s var(--glide), visibility 0s .3s; }
   .nav.is-open { transition-delay: 0s; }
+  .service-list a::before { top: 31px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

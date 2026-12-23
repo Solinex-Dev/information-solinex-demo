@@ -13,7 +13,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 71px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: #fff; color: var(--ink); font: 400 18px/1.75 var(--text); }
+body { margin: 0; overflow-x: clip; background: #fff; color: var(--ink); font: 400 18px/1.75 var(--text); }
 h1, h2, h3, p, ul, ol, fieldset, figure, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 fieldset { border: 0; min-width: 0; }

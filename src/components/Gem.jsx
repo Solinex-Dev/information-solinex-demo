@@ -14,7 +14,15 @@ export function LiveGem({ label }) {
     const place = () => {
       const a = canvas.getBoundingClientRect()
       const b = slot.current.getBoundingClientRect()
-      return { x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height / 2, size: b.width }
+      const stacked = window.matchMedia('(max-width: 900px)').matches
+      return {
+        x: b.left - a.left + b.width / 2,
+        y: b.top - a.top + b.height / 2,
+        size: b.width,
+        // Loose pieces stay off the text: below it when stacked, to the right of it otherwise.
+        minX: stacked ? -Infinity : b.left - a.left,
+        minY: stacked ? b.top - a.top + 16 : -Infinity,
+      }
     }
     let box = place()
     const still = stillMotion()
@@ -90,7 +98,7 @@ export function StageGem({ assembled }) {
     const canvas = ref.current
     let shown = stillMotion() ? assembled : 0
     let frame = 0
-    const paint = () => drawGem(canvas, { assembled: shown, scale: 0.3, spread: 0.5 })
+    const paint = () => drawGem(canvas, { assembled: shown, scale: 0.27, spread: 0.38 })
     const sized = new ResizeObserver(paint)
     sized.observe(canvas)
     const seen = new IntersectionObserver(([entry]) => {
