@@ -6,6 +6,8 @@ import Header from './sections/Header'
 import Hero from './sections/Hero'
 import Services from './sections/Services'
 import Process from './sections/Process'
+import Work from './sections/Work'
+import About from './sections/About'
 import Footer from './sections/Footer'
 
 const LANGUAGES = { th, en }
@@ -45,6 +47,8 @@ export default function App() {
         <Hero t={t} />
         <Services t={t} onPick={setService} />
         <Process t={t} />
+        <Work t={t} />
+        <About t={t} />
       </main>
       <Footer t={t} />
     </>
