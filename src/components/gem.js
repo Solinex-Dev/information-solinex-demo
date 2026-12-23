@@ -1,6 +1,6 @@
 // The Solinex logo as a real icosahedron: 20 triangles in the logo's own colours.
 // `assembled` goes from 0 (loose pieces) to 1 (whole shape). `spread` is how far loose pieces drift.
-// `box` places the shape inside a larger canvas; without it the shape fills the canvas.
+// `box` places the shape inside a larger canvas; without it the shape fills the canvas. Pieces never cross box.minX or box.minY.
 
 const PHI = (1 + Math.sqrt(5)) / 2
 const VERTICES = [
@@ -132,6 +132,11 @@ export function drawGem(canvas, { assembled = 1, angle = [0.35, 0.5, 0], scale =
       const k = 4.2 / (4.2 - z)
       return [cx + x * radius * k, cy - y * radius * k]
     })
+    if (box) {
+      const dx = Math.max(0, box.minX * ratio - Math.min(...flat.map((p) => p[0])))
+      const dy = Math.max(0, box.minY * ratio - Math.min(...flat.map((p) => p[1])))
+      for (const p of flat) { p[0] += dx; p[1] += dy }
+    }
     return { piece, depth, flat }
   })
 
