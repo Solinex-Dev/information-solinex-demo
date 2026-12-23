@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import th from './content/th'
 import en from './content/en'
 import Header from './sections/Header'
+import Hero from './sections/Hero'
 import Footer from './sections/Footer'
 
 const LANGUAGES = { th, en }
@@ -39,6 +40,7 @@ export default function App() {
     <>
       <Header t={t} language={language} onLanguage={chooseLanguage} />
       <main id="top">
+        <Hero t={t} />
       </main>
       <Footer t={t} />
     </>
