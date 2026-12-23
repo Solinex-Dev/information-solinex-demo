@@ -1,0 +1,10 @@
+/* Process: one wide scene above four steps */
+.process { background: var(--mist); padding: 112px 0; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 32px; }
+.steps p { color: var(--ink-soft); margin-top: 6px; text-wrap: pretty; }
+
+@media (max-width: 900px) {
+  .process { padding: 80px 0; }
+  .steps { grid-template-columns: 1fr; gap: 8px; }
+  .steps li { display: grid; grid-template-columns: 116px 1fr; gap: 18px; align-items: center; }
+}

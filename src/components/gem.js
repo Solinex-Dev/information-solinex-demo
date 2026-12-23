@@ -16,7 +16,7 @@ const FACES = [
   [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1],
 ]
 
-const COLOURS = ['#60C5BF', '#3BADCD', '#4BAE99', '#307A76', '#266491', '#5BBC91', '#368E91', '#2F9EC9', '#FFF3B0', '#347076']
+export const COLOURS = ['#60C5BF', '#3BADCD', '#4BAE99', '#307A76', '#266491', '#5BBC91', '#368E91', '#2F9EC9', '#FFF3B0', '#347076']
 
 function normalize([x, y, z]) {
   const l = Math.hypot(x, y, z)
@@ -99,7 +99,27 @@ function rotate([x, y, z], [ax, ay, az]) {
   return [x, y, z]
 }
 
-const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+export const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+
+// One flat piece: colour first, then the grain stretched over it.
+export function paintPiece(ctx, [a, b, c], colour, grain, line = 1) {
+  const texture = grains()
+  ctx.setTransform(1, 0, 0, 1, 0, 0)
+  ctx.beginPath()
+  ctx.moveTo(a[0], a[1])
+  ctx.lineTo(b[0], b[1])
+  ctx.lineTo(c[0], c[1])
+  ctx.closePath()
+  ctx.fillStyle = colour
+  ctx.strokeStyle = colour
+  ctx.lineWidth = line
+  ctx.lineJoin = 'round'
+  ctx.fill()
+  ctx.stroke()
+  const s = texture.size
+  ctx.setTransform((b[0] - a[0]) / s, (b[1] - a[1]) / s, (c[0] - a[0]) / s, (c[1] - a[1]) / s, a[0], a[1])
+  ctx.drawImage(texture[grain], 0, 0)
+}
 
 export function drawGem(canvas, { assembled = 1, angle = [0.35, 0.5, 0], scale = 0.36, spread = 1, time = 0, box = null }) {
   const ratio = Math.min(window.devicePixelRatio || 1, 2)
@@ -117,7 +137,6 @@ export function drawGem(canvas, { assembled = 1, angle = [0.35, 0.5, 0], scale =
   const radius = area.size * scale * ratio
   const cx = area.x * ratio
   const cy = area.y * ratio
-  const texture = grains()
 
   const drawn = pieces.map((piece, i) => {
     const t = ease(Math.min(1, Math.max(0, (assembled * 1.45 - piece.delay) / 1)))
@@ -141,21 +160,5 @@ export function drawGem(canvas, { assembled = 1, angle = [0.35, 0.5, 0], scale =
   })
 
   drawn.sort((a, b) => a.depth - b.depth)
-  for (const { piece, flat: [a, b, c] } of drawn) {
-    ctx.setTransform(1, 0, 0, 1, 0, 0)
-    ctx.beginPath()
-    ctx.moveTo(a[0], a[1])
-    ctx.lineTo(b[0], b[1])
-    ctx.lineTo(c[0], c[1])
-    ctx.closePath()
-    ctx.fillStyle = piece.colour
-    ctx.strokeStyle = piece.colour
-    ctx.lineWidth = ratio * 0.8
-    ctx.lineJoin = 'round'
-    ctx.fill()
-    ctx.stroke()
-    const s = texture.size
-    ctx.setTransform((b[0] - a[0]) / s, (b[1] - a[1]) / s, (c[0] - a[0]) / s, (c[1] - a[1]) / s, a[0], a[1])
-    ctx.drawImage(texture[piece.grain], 0, 0)
-  }
+  for (const { piece, flat } of drawn) paintPiece(ctx, flat, piece.colour, piece.grain, ratio * 0.8)
 }
