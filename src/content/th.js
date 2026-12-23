@@ -1,4 +1,4 @@
-export default {
+const th = {
   title: 'Solinex รับทำเว็บไซต์และโปรแกรมตามที่คุณต้องการ',
   nav: { services: 'บริการ', process: 'ขั้นตอน', work: 'ผลงาน', about: 'เกี่ยวกับเรา', contact: 'ติดต่อเรา', menu: 'เมนู', close: 'ปิดเมนู' },
   hero: {
@@ -94,3 +94,10 @@ export default {
     ],
   },
 }
+
+// Browsers may break a line inside these words. A word joiner between their parts keeps each one whole.
+const WHOLE = [['ร้าน', 'ค้า'], ['ลูก', 'ค้า'], ['ราย', 'ละเอียด'], ['ดี', 'ขึ้น'], ['คน', 'ดู'], ['คน', 'กลาง']]
+
+export default JSON.parse(
+  WHOLE.reduce((text, parts) => text.replaceAll(parts.join(''), parts.join('\u2060')), JSON.stringify(th)),
+)
