@@ -75,20 +75,16 @@ const talk = [
   ...[30, 50, 70].flatMap((x) => quad([x, 27], [x + 6, 33], [x, 39], [x - 6, 33], CREAM)),
 ]
 
-// A rising chart and a coin
-const bar = (x, top, one, two) => box(x, top, x + 13, 90, one, two)
-const chart = [
-  ...box(4, 90, 96, 94, DEEP),
-  ...bar(10, 70, SEA, TEAL), ...bar(31, 56, TEAL, SEA), ...bar(52, 44, SKY, NAVY), ...bar(73, 24, NAVY, SKY),
-  ...quad([10, 52], [44, 28], [46, 33], [12, 57], CREAM),
-  ...[0, 1, 2, 3, 4, 5].map((i) => {
-    const rim = (k) => [20 + 15 * Math.cos((k * Math.PI) / 3), 20 + 15 * Math.sin((k * Math.PI) / 3)]
-    return tri([20, 20], rim(i), rim(i + 1), [SUN, '#F9DF4B', '#F3E08A'][i % 3])
-  }),
-  ...quad([44, 28], [46, 33], [64, 16], [62, 11], CREAM),
+// Rising bars under a trend line, stretched to fill the whole canvas
+const TOPS = [90, 84, 86, 74, 66, 58, 44, 28]
+const BAR_COLOURS = [[SEA, TEAL], [TEAL, SEA], [GREEN, SEA], [SEA, TEAL], [TEAL, DEEP], [SKY, NAVY], [NAVY, SKY], [SUN, '#F9DF4B']]
+const growth = [
+  ...TOPS.flatMap((top, i) => box(i * 12.5, top, (i + 1) * 12.5, 100, ...BAR_COLOURS[i])),
+  ...quad([0, 80], [50, 58], [50, 59.6], [0, 81.6], CREAM),
+  ...quad([50, 58], [100, 12], [100, 13.6], [50, 59.6], CREAM),
 ]
 
-export const PICTURES = { new: shop, continue: spanner, automate: loop, advice: talk, chart }
+const PICTURES = { new: shop, continue: spanner, automate: loop, advice: talk }
 
 const random = (n) => {
   const s = Math.sin(n * 91.7 + 13.3) * 43758.5453
@@ -137,13 +133,15 @@ const FIRST_IN = [0, 1, 2, 3, 4, 5, 8, 9, 10, 11]
 export function arrange(name, w, h) {
   const size = Math.min(w, h) * 0.94
   if (PICTURES[name]) return { pieces: settle(PICTURES[name], w, h, size), lines: 0, float: 0 }
+  if (name === 'growth') return { pieces: growth.map((piece) => ({ ...piece, p: piece.p.map(([x, y]) => [(x * w) / 100, (y * h) / 100]) })), lines: 0, float: 0, pairs: true }
   const whole = settle(shop, w, h, size)
   if (name === 'plan') return { pieces: shop.map((p, i) => sorted(p, i, w, h, size)), lines: 1, float: 0 }
   if (name === 'build') return { pieces: shop.map((p, i) => (FIRST_IN.includes(i) ? whole[i] : sorted(p, i, w, h, size))), lines: 1, float: 0 }
   if (name === 'done') return { pieces: whole, lines: 0, float: 0 }
   return { pieces: scatter(shop, w, h, size), lines: 0, float: 5 }
 }
-export const scattered = (name, w, h) => ({ pieces: scatter(PICTURES[name] || shop, w, h, Math.min(w, h) * 0.94), lines: 0, float: 0 })
+const flat = (w, h) => growth.map((piece) => ({ ...piece, p: piece.p.map(([x]) => [(x * w) / 100, h * 1.02]) }))
+export const scattered = (name, w, h) => ({ pieces: name === 'growth' ? flat(w, h) : scatter(PICTURES[name] || shop, w, h, Math.min(w, h) * 0.94), lines: 0, float: 0 })
 
 const mixColour = (a, b, t) => {
   const [p, q] = [a, b].map((hex) => (Array.isArray(hex) ? hex : [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))))
@@ -156,7 +154,8 @@ export function between(from, to, t) {
     float: from.float + (to.float - from.float) * t,
     lines: from.lines + (to.lines - from.lines) * t,
     pieces: to.pieces.map((piece, i) => {
-      const k = ease(Math.min(1, Math.max(0, t * 1.5 - (i / 20) * 0.5)))
+      const turnToGo = to.pairs ? i - (i % 2) : i
+      const k = ease(Math.min(1, Math.max(0, t * 1.5 - (turnToGo / 20) * 0.5)))
       return {
         colour: mixColour(from.pieces[i].colour, piece.colour, k),
         p: piece.p.map((q, n) => q.map((v, axis) => from.pieces[i].p[n][axis] + (v - from.pieces[i].p[n][axis]) * k)),
