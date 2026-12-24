@@ -1,9 +1,9 @@
 export default {
-  title: 'Solinex builds websites and software',
+  title: 'Solinex builds websites and web systems',
   nav: { services: 'Services', process: 'How it works', work: 'Work', about: 'About', contact: 'Contact', menu: 'Menu', close: 'Close menu' },
   hero: {
     heading: ['Just an idea?', 'Let’s talk.'],
-    lead: 'Websites and software made to order. Small jobs welcome.',
+    lead: 'Websites and web systems made to order. Small jobs welcome.',
     primary: 'Contact us',
     secondary: 'See the work',
     gem: 'The twenty-sided shape from the Solinex logo',
@@ -12,16 +12,16 @@ export default {
     heading: 'What we do',
     pick: 'Ask',
     items: {
-      new: { title: 'Websites and software', body: 'Shop sites, booking systems, stock tracking' },
-      continue: { title: 'Fix unfinished work', body: 'Built it yourself or with AI and got stuck? Send it over.' },
+      new: { title: 'Web software', body: 'Shop sites, booking systems, stock tracking' },
+      continue: { title: 'Care for existing systems', body: 'We fix a site you already use, or take over one that was never finished.' },
       automate: { title: 'Less repeated work', body: 'Let the system fill in data, notify customers and add up sales.' },
-      advice: { title: 'Advice', body: 'Not sure what you need? Ask first.' },
+      advice: { title: 'Advice', body: 'Not sure where to start? Talk it over with us first.' },
     },
   },
   process: {
     heading: 'How it works',
     steps: [
-      { title: 'Say what you want', body: 'A few words are enough' },
+      { title: 'Talk through your needs', body: 'Share the goal or the problem to solve' },
       { title: 'Agree on work and price', body: 'Before anything starts' },
       { title: 'Try it as it’s built', body: 'Tell us what to change' },
       { title: 'Get it', body: 'And learn how to use it' },
