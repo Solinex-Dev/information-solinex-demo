@@ -23,8 +23,8 @@ export default {
     steps: [
       { title: 'Talk through your needs', body: 'Share the goal or the problem to solve' },
       { title: 'Agree on work and price', body: 'Before anything starts' },
-      { title: 'Try it as it’s built', body: 'Tell us what to change' },
-      { title: 'Get it', body: 'And learn how to use it' },
+      { title: 'Try the demo', body: 'Tell us what to change' },
+      { title: 'Handover', body: 'With a walkthrough of how to use it' },
     ],
   },
   work: {
