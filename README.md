@@ -29,7 +29,7 @@ Messages are stored in Netlify Forms (form name `brief`) in the site owner's own
 
 ## Sample content
 
-The reviews section and the portrait slot are samples, labelled as such on the page. Replace `reviews.items` in both content files with real quotes, then remove the sample label in `src/sections/Reviews.jsx`.
+The reviews section is a sample, labelled as such on the page. Replace `reviews.items` in both content files with real quotes, then remove the sample label in `src/sections/Reviews.jsx`.
 
 ## Roll back
 

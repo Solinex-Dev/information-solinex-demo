@@ -33,9 +33,8 @@ export default {
     wealth: { title: 'Wealth Family', body: 'A finance system' },
   },
   about: {
-    heading: 'Talk straight to the programmer',
-    body: 'One person looks after Solinex and checks every job before you get it.',
-    portrait: 'Photo and name go here',
+    heading: 'Turning ideas into sites that work',
+    body: 'Solinex plans, designs and builds web software around the way you work.',
   },
   reviews: {
     heading: 'What clients say',
